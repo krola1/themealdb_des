@@ -1,13 +1,12 @@
 import { searchMeal } from "./api/theMealDB";
+import Header from "./components/Header";
+import MealList from "./components/MealList";
 
 export default function App() {
-  const test = searchMeal("arr");
-
-  console.log(test);
-
   return (
     <>
-      <h1>hei</h1>
+      <Header />
+      <MealList />
     </>
   );
 }

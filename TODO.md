@@ -1,4 +1,4 @@
-[]Søk- i en header
+[] Søk- i en header
 [] MealCard
 [] List
 []Filtrering eller kategorier
