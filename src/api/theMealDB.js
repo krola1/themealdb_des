@@ -12,3 +12,9 @@ export const searchMeal = async (query) => {
   const res = await theMealDB.get("search.php", { params: { s: query } });
   return res.data;
 };
+
+//https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772
+export const fetchMealDetails = async (id) => {
+  const res = await theMealDB.get("lookup.php", { params: { i: id } });
+  return res.data;
+};

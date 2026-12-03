@@ -1,5 +1,8 @@
+import { Link } from "react-router-dom";
 import { useMeal } from "../context/MealContext";
 import { useSearch } from "../hooks/useSearch.js";
+import MealCard from "./MealCard.jsx";
+import styles from "./MealList.module.css";
 
 export default function MealList() {
   const { searchQuery } = useMeal();
@@ -13,13 +16,12 @@ export default function MealList() {
   console.log(data);
 
   return (
-    <>
-      <h1>hei2</h1>
+    <div className={styles.wrapper}>
       {data?.meals.map((meal) => (
-        <p key={meal.idMeal}>
-          <p>{meal.strMeal}</p>
-        </p>
+        <Link key={meal.idMeal} to={`/details/${meal.idMeal}`}>
+          <MealCard {...meal} />
+        </Link>
       ))}
-    </>
+    </div>
   );
 }

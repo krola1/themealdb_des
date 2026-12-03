@@ -1,4 +1,4 @@
-[] Søk- i en header
+[x] Søk- i en header
 [] MealCard
 [] List
 []Filtrering eller kategorier
@@ -7,8 +7,8 @@
 
 [] favoritter - localstoarge
 
-[]api håndtering
-[]axios
-[] tanstack - custom hook?
+[x]api håndtering
+[x]axios
+[x] tanstack - custom hook?
 
 [] routing
