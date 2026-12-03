@@ -1,23 +1,21 @@
 import { Link } from "react-router-dom";
-import { useMeal } from "../context/MealContext";
-import { useSearch } from "../hooks/useSearch.js";
+
 import MealCard from "./MealCard.jsx";
 import styles from "./MealList.module.css";
+import { useMeal } from "../context/MealContext.jsx";
 
-export default function MealList() {
-  const { searchQuery } = useMeal();
-  console.log(searchQuery);
+export default function MealList({ data }) {
+  const { categoryFilter } = useMeal();
 
-  const { data, isLoading } = useSearch(searchQuery);
+  const filteredMeals =
+    categoryFilter === "all"
+      ? data?.meals
+      : data?.meals.filter((meal) => meal.strCategory === categoryFilter);
 
-  if (isLoading) return <h1>Loading....</h1>;
-  if (!data) return <h1>No results found</h1>;
-
-  console.log(data);
-
+  if (categoryFilter.length === 0) return <h1>No results</h1>;
   return (
     <div className={styles.wrapper}>
-      {data?.meals.map((meal) => (
+      {filteredMeals?.map((meal) => (
         <Link key={meal.idMeal} to={`/details/${meal.idMeal}`}>
           <MealCard {...meal} />
         </Link>

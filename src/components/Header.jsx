@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { useMeal } from "../context/MealContext.jsx";
+import { useNavigate } from "react-router-dom";
+import Filter from "./Filter.jsx";
 
 export default function Header() {
   const [text, setText] = useState("");
   const { setSearchQuery } = useMeal();
-
+  const navigate = useNavigate();
   const onSearch = (e) => {
     e.preventDefault();
     setSearchQuery(text);
     setText("");
+    navigate("/");
   };
 
   return (
@@ -24,6 +27,7 @@ export default function Header() {
           <button>Search</button>
         </form>
       </header>
+      <Filter />
     </>
   );
 }

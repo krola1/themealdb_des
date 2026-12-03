@@ -3,10 +3,16 @@ import { createContext, useContext, useState } from "react";
 const MealContext = createContext(null);
 
 export const MealProvider = ({ children }) => {
-  const [meals, setMeals] = useState([]);
+  // const [meals, setMeals] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
 
-  const value = { meals, searchQuery, setSearchQuery };
+  const value = {
+    searchQuery,
+    setSearchQuery,
+    categoryFilter,
+    setCategoryFilter,
+  };
   return <MealContext.Provider value={value}>{children}</MealContext.Provider>;
 };
 

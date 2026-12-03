@@ -1,8 +1,8 @@
 [x] Søk- i en header
-[] MealCard
-[] List
-[]Filtrering eller kategorier
-[]detaljside
+[x] MealCard
+[x] List
+[x]Filtrering eller kategorier
+[x]detaljside
 []Paginering
 
 [] favoritter - localstoarge

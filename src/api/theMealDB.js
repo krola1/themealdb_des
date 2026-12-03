@@ -18,3 +18,13 @@ export const fetchMealDetails = async (id) => {
   const res = await theMealDB.get("lookup.php", { params: { i: id } });
   return res.data;
 };
+
+// list categories:
+// themealdb.com/api/json/v1/1/categories.php
+export const fetchCategories = async () => {
+  const res = await theMealDB.get("categories.php");
+  return res.data;
+};
+
+//filter by category
+//themealdb.com/api/json/v1/1/filter.php?c=Seafood
